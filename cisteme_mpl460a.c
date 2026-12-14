@@ -859,7 +859,8 @@ static int mpl460a_init(const struct device *dev)
     if (ret < 0)
         return ret;
 
-    ret = gpio_pin_configure_dt(&drv_config->txen, GPIO_OUTPUT_ACTIVE);
+    printk("WARNING : TXEN IS DISABLED\r\n");
+    ret = gpio_pin_configure_dt(&drv_config->txen, GPIO_OUTPUT_INACTIVE);
     if (ret < 0)
         return ret;
 
